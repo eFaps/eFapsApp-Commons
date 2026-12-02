@@ -17,7 +17,6 @@ package org.efaps.esjp.erp;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Statement;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -31,7 +30,6 @@ import org.efaps.admin.program.esjp.EFapsApplication;
 import org.efaps.admin.program.esjp.EFapsUUID;
 import org.efaps.ci.CIType;
 import org.efaps.db.Context;
-import org.efaps.db.transaction.ConnectionResource;
 import org.efaps.esjp.erp.util.ERP;
 import org.efaps.util.EFapsException;
 import org.efaps.util.UUIDUtil;
@@ -78,7 +76,6 @@ public class SerialNumbers
     {
         return getPlaceholder(documentType.getType().getName(), serial);
     }
-
 
     public static String getPlaceholder(final String documentType,
                                         final String serial)
@@ -140,26 +137,15 @@ public class SerialNumbers
         throws EFapsException
     {
         Integer maxNumber = 0;
-
-        ConnectionResource con = null;
-        try {
-            con = Context.getThreadContext().getConnectionResource();
-            LOG.debug("Getting highest number with {}", cmd);
-            Statement stmt = null;
-            try {
-                stmt = con.createStatement();
-                final ResultSet rs = stmt.executeQuery(cmd.toString());
-                if (rs.next()) {
-                    maxNumber = rs.getInt(1);
-                }
-                rs.close();
-            } finally {
-                if (stmt != null) {
-                    stmt.close();
-                }
+        LOG.debug("Getting highest number with {}", cmd);
+        try (var stmt = Context.readOnlyConnection().createStatement()) {
+            final ResultSet rs = stmt.executeQuery(cmd.toString());
+            if (rs.next()) {
+                maxNumber = rs.getInt(1);
             }
+            rs.close();
         } catch (final SQLException e) {
-            LOG.error("sql statement '" + cmd.toString() + "' not executable!", e);
+            LOG.error("Catched", e);
         }
         return maxNumber;
     }

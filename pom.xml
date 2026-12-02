@@ -149,11 +149,28 @@
             <groupId>org.efaps</groupId>
             <artifactId>efaps-webapp-install</artifactId>
             <version>${efaps.app.dependencies}</version>
+            <exclusions>
+                <exclusion>
+                    <groupId>org.efaps</groupId>
+                    <artifactId>efaps-kernel</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>org.efaps</groupId>
+            <artifactId>efaps-core</artifactId>
+            <version>${efaps.app.dependencies}</version>
         </dependency>
         <dependency>
             <groupId>org.efaps</groupId>
             <artifactId>efaps-graphql-install</artifactId>
             <version>${efaps.app.dependencies}</version>
+            <exclusions>
+                <exclusion>
+                    <groupId>org.efaps</groupId>
+                    <artifactId>efaps-kernel</artifactId>
+                </exclusion>
+            </exclusions>
         </dependency>
         <dependency>
             <groupId>org.efaps.apps</groupId>

@@ -18,14 +18,14 @@ package org.efaps.esjp.erp.rest.client;
 import java.net.URI;
 import java.time.LocalDateTime;
 
-import javax.ws.rs.client.Entity;
-import javax.ws.rs.core.Form;
-import javax.ws.rs.core.GenericType;
-import javax.ws.rs.core.MediaType;
-
 import org.efaps.admin.program.esjp.EFapsApplication;
 import org.efaps.admin.program.esjp.EFapsUUID;
 import org.efaps.util.EFapsException;
+
+import jakarta.ws.rs.client.Entity;
+import jakarta.ws.rs.core.Form;
+import jakarta.ws.rs.core.GenericType;
+import jakarta.ws.rs.core.MediaType;
 
 @EFapsUUID("2fb242cb-8811-4b8f-8232-0ad1770344ba")
 @EFapsApplication("eFapsApp-Commons")
