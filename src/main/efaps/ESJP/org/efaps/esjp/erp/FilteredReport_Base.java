@@ -1229,9 +1229,8 @@ public abstract class FilteredReport_Base
                             .append(Context.getThreadContext().getPerson().getId())
                             .append(":").append(getFilters().toString());
             return ret.toString();
-        } else {
-            return super.getCacheKey(_parameter);
         }
+        return super.getCacheKey(_parameter);
     }
 
     protected TemporalAdjuster evalTemporalAdjuster(final Properties properties,
@@ -1460,6 +1459,11 @@ public abstract class FilteredReport_Base
                             .build());
         }
         ret.sort(Comparator.comparing(OptionDto::getLabel));
+        if (showEmptyValue) {
+            ret.add(0, OptionDto.builder()
+                            .withLabel("-")
+                            .build());
+        }
         return ret;
     }
 

@@ -100,11 +100,13 @@ public class FilteredReportController
                                                 final IFilteredReportProvider provider)
         throws EFapsException
     {
+        LOG.debug("evaluating Filter map");
         final Map<String, Object> ret = new HashMap<>();
         final var filterDefintions = provider.getFilterDefinitions().stream()
                         .collect(Collectors.toMap(ValueDto.Builder::getName, Function.identity()));
         for (final var entry : queryParams.entrySet()) {
             final var filterDef = filterDefintions.get(entry.getKey());
+            LOG.debug("filterDef: {}", filterDef);
             if (filterDef != null) {
                 final Object val = switch (filterDef.getType()) {
                     case DATE: {
@@ -136,6 +138,7 @@ public class FilteredReportController
                 }
             }
         }
+        LOG.debug("==> {}", ret);
         return ret;
     }
 
@@ -156,6 +159,7 @@ public class FilteredReportController
                                            final String key,
                                            final List<String> values)
     {
+        LOG.debug("evalAutocompleteValue: {} - {}", key, values);
         return provider.evalFilterValue4Key(key, values);
     }
 
@@ -163,7 +167,6 @@ public class FilteredReportController
         throws CacheReloadException
     {
         IFilteredReportProvider provider = null;
-        LOG.info("Evaluating FilteredReportProvider for: {}", moduleId);
         final var module = Module.get(UUID.fromString(moduleId));
         final var className = module.getProperty("FilteredReport");
         try {
@@ -172,6 +175,7 @@ public class FilteredReportController
                         | NoSuchMethodException | SecurityException | ClassNotFoundException e) {
             LOG.error("Catched", e);
         }
+        LOG.debug("Evaluated FilteredReportProvider for: {} - {}", moduleId, provider.getClass().getCanonicalName());
         return provider;
     }
 
